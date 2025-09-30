@@ -1,0 +1,62 @@
+﻿@page "/chat"
+@using Contracts.Canales
+@using Contracts.Dtos
+@using MudBlazorSignalRDemo.Services
+
+@inject SignalRClientService HubSvc
+@inject ISnackbar Snackbar
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="my-6">
+    <MudStack Spacing="2">
+        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+            <MudText Typo="Typo.h5" Class="font-semibold">Chat en tiempo real</MudText>
+            <MudChip T="string" Color="@ConexionColor"
+                     StartIcon="@(ConexionOk ? Icons.Material.Filled.CheckCircle : Icons.Material.Filled.Error)">
+                @(ConexionOk ? "Conectado" : "Desconectado")
+            </MudChip>
+        </MudStack>
+
+
+        <MudPaper  Class="rounded-xl border" Style="height: 500px; overflow-y: auto;">
+            <MudList T="string" Dense="true">
+                @if (_mensajes.Count == 0)
+                {
+                    <MudListItem>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">No hay mensajes aún</MudText>
+                    </MudListItem>
+                }
+                else
+                {
+                    @foreach (var m in _mensajes)
+                    {
+                        <MudListItem>
+                            <MudStack Class="p-2" Spacing="1">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">
+                                    <b>@m.Usuario</b> — @m.Fecha
+                                </MudText>
+                                <MudText Typo="Typo.body2">@m.Texto</MudText>
+                            </MudStack>
+                        </MudListItem>
+                    }
+                }
+            </MudList>
+        </MudPaper>
+
+ 
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+            <MudTextField @bind-Value="_mensaje"
+                          Placeholder="Escribe un mensaje..."
+                          Variant="Variant.Outlined"
+                          Class="flex-grow"
+                          OnKeyDown="@(async e => { if (e.Key == "Enter") await EnviarMensaje(); })" />
+<MudChip T="string" Variant="Variant.Filled"
+           Color="Color.Primary"
+           Icon="@Icons.Material.Filled.Send"
+                     Disabled="@BotonEnviarDeshabilitado"
+           OnClick="EnviarMensaje">
+    Enviar
+</MudChip>
+
+        </MudStack>
+    </MudStack>
+</MudContainer>

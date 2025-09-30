@@ -1,0 +1,31 @@
+﻿@page "/"
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="my-6">
+    <MudStack Spacing="4" AlignItems="AlignItems.Center">
+        <MudText Typo="Typo.h5" Class="font-semibold">Bienvenido</MudText>
+        <MudText Typo="Typo.body1">Seleccioná una opción:</MudText>
+
+        <MudGrid>
+            <MudItem xs="12" md="6">
+                <MudCard Class="cursor-pointer" @onclick="AbrirChats">
+                    <MudCardContent>
+                        <MudText Typo="Typo.h6">💬 Chat</MudText>
+                        <MudText Typo="Typo.body2">Abrir dos clientes de chat.</MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudCard Class="cursor-pointer" @onclick="AbrirNotificaciones">
+                    <MudCardContent>
+                        <MudText Typo="Typo.h6">📢 Notificaciones</MudText>
+                        <MudText Typo="Typo.body2">Abrir sender y receiver.</MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        </MudGrid>
+        <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="mt-4">
+            Si no se abren las dos pestañas automáticamente, duplicá la pestaña manualmente
+            o desactivá el bloqueador de ventanas emergentes en tu navegador.
+        </MudAlert>
+    </MudStack>
+</MudContainer>

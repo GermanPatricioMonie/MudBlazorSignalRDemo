@@ -1,0 +1,76 @@
+﻿@page "/receiver"
+@using Contracts.Canales
+@using Contracts.Dtos
+@using MudBlazorSignalRDemo.Services
+@implements IAsyncDisposable
+@inject ISnackbar Snackbar
+@inject SignalRClientService HubSvc
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="my-6">
+    <MudStack Spacing="2">
+        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+            <MudText Typo="Typo.h5" Class="font-semibold">Receptor de notificaciones</MudText>
+            <MudChip T="string" Color="@ConexionColor"
+                     Icon="@(ConexionOk ? Icons.Material.Filled.CheckCircle : Icons.Material.Filled.Error)">
+                @(ConexionOk ? "Conectado" : "Desconectado")
+            </MudChip>
+        </MudStack>
+
+        <MudCard Elevation="2" Class="rounded-2xl">
+            <MudCardContent Class="px-6 pb-4">
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1" Class="mb-3">
+                    <MudText Typo="Typo.subtitle2" Class="mr-2">Canales</MudText>
+                    @foreach (var preset in _canalesPreset)
+                    {
+                        <MudChip OnClick="@(()=> CambiarCanal(preset))"
+                                 T="string"
+                                 Color="@(preset == _canal ? Color.Primary : Color.Default)"
+                                 Variant="Variant.Outlined"
+                                 Class="cursor-pointer">
+                            @preset
+                        </MudChip>
+                    }
+                </MudStack>
+
+                <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+                    <MudText Typo="Typo.subtitle2">Total: @NotificacionesActuales.Count</MudText>
+                    <MudChip T="ButtonType" Variant="Variant.Outlined"
+                               Color="Color.Secondary"
+                               Icon="@Icons.Material.Filled.ClearAll"
+                               OnClick="Limpiar">Limpiar</MudChip>
+                </MudStack>
+
+                <MudPaper Class="rounded-xl">
+                    <MudList T="string" Dense="true">
+                        @if (_loading)
+                        {
+                            <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Class="p-4">
+                                <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+                                <MudText Typo="Typo.caption" Class="mt-2">Cargando canal @_canal...</MudText>
+                            </MudStack>
+                        }
+                        else if (NotificacionesActuales.Count == 0)
+                        {
+                            <MudListItem>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Sin notificaciones</MudText>
+                            </MudListItem>
+                        }
+                        else
+                        {
+                            @foreach (var n in NotificacionesActuales)
+                            {
+                                <MudListItem>
+                                        <MudStack>
+                                            <MudText Typo="Typo.subtitle2" Class="font-semibold">@n.Titulo</MudText>
+                                            <MudText Typo="Typo.body2">@n.Mensaje</MudText>
+                                            <MudText Typo="Typo.caption" Color="Color.Secondary">@n.Fecha</MudText>
+                                        </MudStack>
+                                </MudListItem>
+                            }
+                        }
+                    </MudList>
+                </MudPaper>
+            </MudCardContent>
+        </MudCard>
+    </MudStack>
+</MudContainer>

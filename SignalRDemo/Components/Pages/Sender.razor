@@ -1,0 +1,112 @@
+﻿@page "/Sender"
+@using System.ComponentModel.DataAnnotations
+@using Contracts.Canales
+@using Contracts.Dtos
+@using MudBlazorSignalRDemo.Services
+@inject SignalRClientService HubSvc
+@inject ISnackbar Snackbar
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="my-6">
+    <MudStack Spacing="2">
+        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+            <MudText Typo="Typo.h5" Class="font-semibold">Emisor de notificaciones</MudText>
+            <MudChip T="string" Color="@ConexionColor"
+                     Icon="@(ConexionOk ? Icons.Material.Filled.CheckCircle : Icons.Material.Filled.Error)">
+                @(ConexionOk ? "Conectado" : "Desconectado")
+            </MudChip>
+        </MudStack>
+
+        <MudGrid>
+            <MudItem xs="12" md="7">
+                <MudCard Elevation="2" Class="rounded-2xl">
+                    <MudCardContent Class="px-6 pb-2">
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1" Class="mb-3">
+                            <MudText Typo="Typo.subtitle2" Class="mr-2">Canales</MudText>
+                            @foreach (var preset in _canalesPreset)
+                            {
+                                <MudChip OnClick="@(()=> _model.Canal = preset)"
+                                         T="string"
+                                         Color="@(preset == _model.Canal ? Color.Primary : Color.Default)"
+                                         Variant="Variant.Outlined"
+                                         Class="cursor-pointer">
+                                    @preset
+                                </MudChip>
+                            }
+                        </MudStack>
+
+                        <MudForm @ref="_form" Model="_model" Validation="@(new DataAnnotationsValidator())">
+                            <MudGrid>
+                                <MudItem xs="12" md="6">
+                                    <MudTextField @bind-Value="_model.Canal"
+                                                  Label="Canal"
+                                                  Placeholder="general"
+                                                  Adornment="Adornment.Start"
+                                                  AdornmentIcon="@Icons.Material.Filled.Tag"
+                                                  Required="true" />
+                                </MudItem>
+                                <MudItem xs="12" md="6">
+                                    <MudTextField @bind-Value="_model.Titulo"
+                                                  Label="Título"
+                                                  Required="true"
+                                                  MaxLength="80" />
+                                </MudItem>
+                                <MudItem xs="12">
+                                    <MudTextField @bind-Value="_model.Mensaje"
+                                                  Label="Mensaje"
+                                                  Required="true"
+                                                  Lines="3"
+                                                  MaxLines="6" />
+                                </MudItem>
+
+                                <MudItem xs="12" md="6" Class="mt-2">
+                                     <MudChip T="ButtonType"  Variant="Variant.Outlined"
+                                               Color="Color.Primary"
+                                               StartIcon="@Icons.Material.Filled.Send"
+                                               OnClick="EnviarACanal"
+                                               Disabled="@BotonDeshabilitado">
+                                        @if (_sending)
+                                        {
+                                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                                        }
+                                        Enviar al canal
+                                    </MudChip>
+                                </MudItem>
+                                <MudItem xs="12" md="6" Class="mt-2">
+                                    <MudChip T="ButtonType" Variant="Variant.Outlined"
+                                               Color="Color.Secondary"
+                                               StartIcon="@Icons.Material.Filled.Campaign"
+                                               OnClick="EnviarATodos"
+                                               Disabled="@BotonDeshabilitado">
+                                        @if (_sending)
+                                        {
+                                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                                        }
+                                        Enviar a todos
+                                    </MudChip>
+                                </MudItem>
+                            </MudGrid>
+                        </MudForm>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+
+            <MudItem xs="12" md="5">
+                <MudCard Elevation="2" Class="rounded-2xl">
+                    <MudCardHeader>
+                        <MudText Typo="Typo.h6">Vista previa</MudText>
+                    </MudCardHeader>
+                    <MudCardContent Class="px-6 pb-6">
+                        <MudPaper Class="p-3 rounded-lg border">
+                            <MudStack Spacing="1">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Canal: <b>@_model.Canal</b></MudText>
+                                <MudText Typo="Typo.subtitle2" Class="font-semibold">@(_model.Titulo ?? "—")</MudText>
+                                <MudText Typo="Typo.body2">@(_model.Mensaje ?? "—")</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@DateTimeOffset.Now.ToString("dd/MM/yyyy HH:mm")</MudText>
+                            </MudStack>
+                        </MudPaper>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        </MudGrid>
+    </MudStack>
+</MudContainer>
