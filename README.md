@@ -1,6 +1,6 @@
 # MudBlazor SignalR Demo
 
-![.NET](https://img.shields.io/badge/.NET-8.0-blue)  
+![.NET](https://img.shields.io/badge/.NET-9.0-blue)  
 ![Blazor](https://img.shields.io/badge/Blazor-Server-purple)  
 ![SignalR](https://img.shields.io/badge/SignalR-Realtime-green)  
 ![MudBlazor](https://img.shields.io/badge/MudBlazor-UI-orange)  
@@ -18,8 +18,7 @@ Incluye ejemplos de **chat en vivo**, **envío de notificaciones a canales**, y 
 
 - **Notificaciones**  
   - Envío de mensajes a un canal específico.  
-  - Envío a múltiples canales con un solo click (`broadcast`).  
-  - Receptor con scroll automático y fechas relativas.  
+  - Envío a múltiples canales con un solo click.  
 
 - **UI con MudBlazor**  
   - Layouts responsivos.  
