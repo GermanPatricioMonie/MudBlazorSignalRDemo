@@ -46,7 +46,7 @@ src/
 
 ## ⚙️ Requisitos
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)  
+- [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)  
 - [Visual Studio 2022](https://visualstudio.microsoft.com/) o [VS Code](https://code.visualstudio.com/)  
 - Navegador moderno (Chrome, Edge, Firefox).  
 
@@ -67,14 +67,8 @@ src/
 
 3. Ejecutar el proyecto:
    ```bash
-   dotnet run --project src/notificaciones_mensajes_en_vivo
+   dotnet run --project src/MudBlazorSignalRDemo
    ```
-
-4. Abrir en el navegador:
-   ```
-   https://localhost:5001
-   ```
-
 ---
 
 ## 📌 Uso
